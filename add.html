@@ -105,7 +105,7 @@ var OmarX = (function () {
     else { o.url = $('url').value.trim(); if (!/^https?:\/\//i.test(o.url)) return say('اكتب رابط M3U صحيح يبدأ بـ http', false); }
     var b = $('go'); b.disabled = true; b.textContent = 'جارِ الإرسال…';
     var body = OmarX.enc(key, JSON.stringify(o));
-    fetch('https://ntfy.sh/' + topic, { method: 'POST', body: body }).then(function (r) {
+    fetch('https://omar-iptv-relay.omariptv.workers.dev/' + topic, { method: 'POST', body: body }).then(function (r) {
       if (!r.ok) throw new Error('HTTP ' + r.status);
       say('✓ اتبعت للتلفزيون — السيرفر هيتضاف ويفتح خلال ثواني.', true); b.textContent = 'اتبعت ✓'; setTimeout(function () { b.disabled = false; b.textContent = 'إرسال تاني'; }, 4000);
     }).catch(function () { b.disabled = false; b.textContent = 'إرسال للتلفزيون'; say('تعذر الإرسال — اتأكد من الإنترنت وجرّب تاني.', false); });
